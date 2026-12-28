@@ -53,8 +53,8 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 
 /* Piezas y carga: el bloque liso crece y la pieza aparece encima */
 .pz{position:relative;overflow:hidden;min-width:0;display:block}
-.pz::before{content:"";position:absolute;inset:0;background:var(--fondo,var(--superficie));transition:transform 1.1s cubic-bezier(.22,.8,.2,1) var(--d,0s)}
-.pz>*{position:absolute;inset:0;transition:opacity .9s ease calc(var(--d,0s) + .85s)}
+.pz::before{content:"";position:absolute;inset:0;background:var(--fondo,var(--superficie));transition:transform .75s cubic-bezier(.22,.8,.2,1) var(--d,0s)}
+.pz>*{position:absolute;inset:0;transition:opacity .6s ease calc(var(--d,0s) + .5s)}
 .js .pz:not(.ya)::before{transform:scale(.82)}
 .js .pz:not(.ya)>*{opacity:0}
 .color{color:var(--sobre,#191919)}.color span{inset:auto auto 12px 12px;font-size:12px;line-height:16px}
