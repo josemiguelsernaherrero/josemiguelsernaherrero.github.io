@@ -12,7 +12,7 @@ function encajar(){const s=getComputedStyle(pag),g=parseFloat(s.rowGap),f=parseF
 document.fonts.ready.then(encajar);new ResizeObserver(encajar).observe(document.body);encajar();
 
 /* Imagen fija -> vídeo, si el vídeo existe */
-function crear(img,bucle){const n=img.dataset.video;if(!VIDEOS.includes(n))return null;const v=document.createElement('video');v.src=n+'.mp4';v.poster=img.currentSrc||img.src;v.muted=v.playsInline=true;v.loop=bucle;v.setAttribute('muted','');v.preload=bucle?'metadata':'none';v.className=img.className;v.setAttribute('aria-label',img.alt);img.replaceWith(v);return v;}
+function crear(img,bucle){const n=img.dataset.video;if(!VIDEOS.includes(n))return null;const v=document.createElement('video');v.src=n+'.mp4?v=8';v.poster=img.currentSrc||img.src;v.muted=v.playsInline=true;v.loop=bucle;v.setAttribute('muted','');v.preload=bucle?'metadata':'none';v.className=img.className;v.setAttribute('aria-label',img.alt);img.replaceWith(v);return v;}
 document.querySelectorAll('.pz:not(.reel) img[data-video]').forEach(i=>crear(i,true));
 
 /* Carga al bajar: una sola vez por pieza, con un pequeño escalón entre las que entran juntas */

@@ -68,8 +68,7 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 .dentro img,.dentro video{inset:auto;object-fit:contain}
 .marco>*{padding:4%}.marco img,.marco video{object-fit:contain}
 .hover>*{padding:1.2% 8.5%}.hover{--fondo:var(--superficie)}.hover img,.hover video{object-fit:contain}
-.panel{--fondo:#eff1ee}.insta{--fondo:#1f1f1f}.insta img,.insta video,.reel [src*=instagram]{object-fit:contain;background:#1f1f1f}
-.panel{--x:0}.panel img,.panel video{object-fit:contain}
+.panel{--fondo:#eff1ee}.insta{--fondo:#1f1f1f}.panel img,.panel video{object-fit:contain}
 .pantalla img{height:auto;box-shadow:none}
 .ventana>div{inset:3.9% 5% 0;overflow:hidden;background:#fff}
 .ventana img{position:absolute;left:0;top:0;height:auto}
