@@ -55,7 +55,7 @@ h1.nombre a{display:block;width:max-content}h1.nombre span{display:inline-block;
 .texto p+p{margin-top:1em}
 .esp{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;line-height:24px;letter-spacing:0;margin-top:2em;padding:0;list-style:none}
 .correo{display:block;width:max-content;max-width:100%;font-size:clamp(16px,calc(var(--w)*.0222),36px);line-height:1.25;letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.redes{display:flex;gap:24px;margin-top:24px}
+.redes{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:24px}.redes .enlace{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
 .sig{font-size:48px;line-height:1;font-weight:600;letter-spacing:-.03em;grid-column:6/-2!important;margin-left:-.03em;height:max-content;width:max-content}
 .pie{display:grid;grid-template-columns:subgrid;font-size:12px;line-height:16px;align-items:start}
 .pie>*{grid-row:1}
