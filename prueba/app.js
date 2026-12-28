@@ -1,5 +1,5 @@
 /* Vídeos ya subidos a esta carpeta. Al añadir uno nuevo, se escribe aquí su nombre y sustituye solo a la imagen fija. */
-const VIDEOS=['brother-metro'];
+const VIDEOS=['brother-metro','brother-web','brother-movil','brother-instagram','brother-hover','brother-logo','carselect-web','carselect-logo','carselect-fichas','carselect-panel','carselect-movil','carselect-movil-tres'];
 
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,raiz=document.documentElement;
 /* Interruptor blanco / negro */
@@ -12,7 +12,7 @@ function encajar(){const s=getComputedStyle(pag),g=parseFloat(s.rowGap),f=parseF
 document.fonts.ready.then(encajar);new ResizeObserver(encajar).observe(document.body);encajar();
 
 /* Imagen fija -> vídeo, si el vídeo existe */
-function crear(img,bucle){const n=img.dataset.video;if(!VIDEOS.includes(n))return null;const v=document.createElement('video');v.src=n+'.mp4';v.poster=img.currentSrc||img.src;v.muted=v.playsInline=true;v.loop=bucle;v.preload='metadata';v.className=img.className;v.setAttribute('aria-label',img.alt);img.replaceWith(v);return v;}
+function crear(img,bucle){const n=img.dataset.video;if(!VIDEOS.includes(n))return null;const v=document.createElement('video');v.src=n+'.mp4';v.poster=img.currentSrc||img.src;v.muted=v.playsInline=true;v.loop=bucle;v.setAttribute('muted','');v.preload=bucle?'metadata':'none';v.className=img.className;v.setAttribute('aria-label',img.alt);img.replaceWith(v);return v;}
 document.querySelectorAll('.pz:not(.reel) img[data-video]').forEach(i=>crear(i,true));
 
 /* Carga al bajar: una sola vez por pieza, con un pequeño escalón entre las que entran juntas */
@@ -25,7 +25,9 @@ document.querySelectorAll('.pz').forEach(p=>{entra.observe(p);mueve.observe(p);}
 /* Cabecera de la home: cuando acaba una escena empieza otra, con corte seco */
 const reel=document.querySelector('.reel');
 if(reel){const es=[...reel.querySelectorAll('.esc')].map(i=>crear(i,false)||i);let k=0,t,par=quieto;
- const pon=()=>{clearTimeout(t);es.forEach((e,i)=>{e.classList.toggle('on',i===k);if(e.pause&&i!==k)e.pause();});if(par)return;const e=es[k],sig=()=>{k=(k+1)%es.length;pon();};if(e.play){e.currentTime=0;e.onended=sig;e.play().catch(()=>{t=setTimeout(sig,2500)});}else t=setTimeout(sig,2500);};
+ const pon=()=>{clearTimeout(t);es.forEach((e,i)=>{e.classList.toggle('on',i===k);if(e.pause&&i!==k)e.pause();});if(par)return;const e=es[k],sig=()=>{k=(k+1)%es.length;pon();};const pr=es[(k+1)%es.length];if(pr.play)pr.preload='auto';if(e.play){if(e.currentTime)e.currentTime=0;e.onended=sig;e.play().catch(()=>{t=setTimeout(sig,2500)});}else t=setTimeout(sig,2500);};
+/* Fuera de la pantalla, la cabecera descansa */
+ let fuera=false;new IntersectionObserver(([x])=>{const f=!x.isIntersecting;if(f===fuera)return;fuera=f;if(par)return;const e=es[k];if(f){clearTimeout(t);e.pause?.();}else if(e.play&&e.currentTime>0&&!e.ended)e.play();else pon();}).observe(reel);
  reel.onclick=()=>{par=!par;reel.setAttribute('aria-pressed',par);if(par){clearTimeout(t);es[k].pause?.();}else if(es[k].play&&es[k].currentTime>0){es[k].play();}else pon();};pon();}
 
 /* Menú: arranca suave y frena muy poco a poco. Si la persona mueve la página, se detiene */
