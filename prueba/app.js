@@ -8,7 +8,7 @@ document.querySelector('.inter').setAttribute('aria-pressed',raiz.dataset.tema==
 
 /* Cada bloque de texto ocupa filas completas de la cuadrícula */
 const pag=document.querySelector('.pag');
-function encajar(){const s=getComputedStyle(pag),g=parseFloat(s.rowGap),f=parseFloat(s.gridAutoRows);if(!f)return;document.querySelectorAll('[data-filas]').forEach(e=>{e.style.setProperty('--filas',Math.max(+e.dataset.filas,Math.ceil((e.offsetHeight+g*.6)/(f+g))));});}
+function encajar(){const s=getComputedStyle(pag),g=parseFloat(s.rowGap),f=parseFloat(s.gridAutoRows);if(!f)return;document.querySelectorAll('[data-filas]').forEach(e=>{const t=e.nextElementSibling;if(t&&t.matches('.tit:not(.arriba)')){/* El título de sección sube a la primera línea que deje aire bajo el texto */const base=e.offsetHeight-.36*parseFloat(getComputedStyle(e).fontSize);e.style.setProperty('--filas',Math.max(1,Math.ceil((base+Math.max(40,.35*f)+18-f)/(f+g))));return;}e.style.setProperty('--filas',Math.max(+e.dataset.filas,Math.ceil((e.offsetHeight+g*.6)/(f+g))));});}
 document.fonts.ready.then(encajar);new ResizeObserver(encajar).observe(document.body);encajar();
 
 /* Imagen fija -> vídeo, si el vídeo existe */
