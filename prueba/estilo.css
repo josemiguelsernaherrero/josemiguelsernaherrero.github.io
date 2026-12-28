@@ -5,10 +5,11 @@
 :root{color-scheme:light;--tinta:#191919;--papel:#fff;--acento:#c8321e;--gris-texto:#5f5f5f;--superficie:#eaeaea;--cuadricula:#f0d3cf}
 :root[data-tema=negro]{color-scheme:dark;--tinta:#fff;--papel:#191919;--acento:#e8492f;--gris-texto:#9b9b9b;--superficie:#262626;--cuadricula:#46231f}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--papel)}
+html{-webkit-text-size-adjust:100%;background:var(--papel)}
 body{font:400 16px/24px Inter,system-ui,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;container-type:inline-size;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
+[tabindex='-1']{outline:0!important}
 :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
 
 /* Retícula: escritorio 1440 · 12 columnas. Todo se calcula desde el ancho, así las líneas siempre encajan */
@@ -52,9 +53,9 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 
 /* Piezas y carga: el bloque liso crece y la pieza aparece encima */
 .pz{position:relative;overflow:hidden;min-width:0;display:block}
-.pz::before{content:"";position:absolute;inset:0;background:var(--fondo,var(--superficie));transition:transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.pz>*{position:absolute;inset:0;transition:opacity .7s ease calc(var(--d,0s) + .55s)}
-.js .pz:not(.ya)::before{transform:scale(.94)}
+.pz::before{content:"";position:absolute;inset:0;background:var(--fondo,var(--superficie));transition:transform 1.1s cubic-bezier(.22,.8,.2,1) var(--d,0s)}
+.pz>*{position:absolute;inset:0;transition:opacity .9s ease calc(var(--d,0s) + .85s)}
+.js .pz:not(.ya)::before{transform:scale(.82)}
 .js .pz:not(.ya)>*{opacity:0}
 .color{color:var(--sobre,#191919)}.color span{inset:auto auto 12px 12px;font-size:12px;line-height:16px}
 .c7{grid-column:span 7!important}.c5{grid-column:span 5!important}.c6{grid-column:span 6!important}
@@ -127,4 +128,4 @@ a.tarj:hover strong{color:var(--acento)}
 }
 @container(min-width:640px){.desliza>.pz{height:100%}}
 @container(min-width:640px) and (max-width:1023px){.coche{--fondo:#fab91f}.coche img:first-child{object-fit:contain}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

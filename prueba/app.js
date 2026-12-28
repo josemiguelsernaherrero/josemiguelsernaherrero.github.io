@@ -17,7 +17,7 @@ document.querySelectorAll('.pz:not(.reel) img[data-video]').forEach(i=>crear(i,t
 
 /* Carga al bajar: una sola vez por pieza, con un pequeño escalón entre las que entran juntas */
 const lista=i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r});
-const entra=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{const p=e.target;entra.unobserve(p);p.style.setProperty('--d',Math.min(k,5)*.12+'s');const i=[...p.querySelectorAll('img')].filter(x=>x.offsetParent);Promise.race([Promise.all(i.map(lista)),new Promise(r=>setTimeout(r,2500))]).then(()=>p.classList.add('ya'));});},{threshold:.12});
+const entra=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{const p=e.target;entra.unobserve(p);p.style.setProperty('--d',Math.min(k,5)*.16+'s');const i=[...p.querySelectorAll('img')].filter(x=>x.offsetParent);Promise.race([Promise.all(i.map(lista)),new Promise(r=>setTimeout(r,2500))]).then(()=>p.classList.add('ya'));});},{rootMargin:'0px 0px -22% 0px',threshold:0});
 /* Lo animado solo se mueve mientras se ve */
 const mueve=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('ve',e.isIntersecting);e.target.querySelectorAll('video').forEach(v=>{if(e.target.matches('.reel'))return;e.isIntersecting&&!quieto?v.play().catch(()=>{}):v.pause();});}),{threshold:.05});
 document.querySelectorAll('.pz').forEach(p=>{entra.observe(p);mueve.observe(p);});
@@ -27,3 +27,9 @@ const reel=document.querySelector('.reel');
 if(reel){const es=[...reel.querySelectorAll('.esc')].map(i=>crear(i,false)||i);let k=0,t,par=quieto;
  const pon=()=>{clearTimeout(t);es.forEach((e,i)=>{e.classList.toggle('on',i===k);if(e.pause&&i!==k)e.pause();});if(par)return;const e=es[k],sig=()=>{k=(k+1)%es.length;pon();};if(e.play){e.currentTime=0;e.onended=sig;e.play().catch(()=>{t=setTimeout(sig,2500)});}else t=setTimeout(sig,2500);};
  reel.onclick=()=>{par=!par;reel.setAttribute('aria-pressed',par);if(par){clearTimeout(t);es[k].pause?.();}else if(es[k].play&&es[k].currentTime>0){es[k].play();}else pon();};pon();}
+
+/* Menú: arranca suave y frena muy poco a poco. Si la persona mueve la página, se detiene */
+let viaje=0;const curva=t=>{const a=.16;return t<a?(t/a)**2*a*K:K*a+(1-K*a)*(1-(1-(t-a)/(1-a))**N)},N=4.2,K=(()=>{const a=.16,n=4.2;return n/(1-a)/(2+n*a/(1-a))})();
+function ir(y){const id=++viaje,y0=scrollY,d=y-y0,T=Math.min(2200,1100+Math.abs(d)*.32);if(quieto||Math.abs(d)<2){scrollTo(0,y);return;}let t0;const paso=t=>{if(id!==viaje)return;t0??=t;const p=Math.min(1,(t-t0)/T);scrollTo(0,y0+d*curva(p));if(p<1)requestAnimationFrame(paso);};requestAnimationFrame(paso);}
+['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>viaje++,{passive:true}));
+document.querySelectorAll('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const o=document.getElementById(l.hash.slice(1));if(!o)return;e.preventDefault();history.pushState(null,'',l.hash);const m=parseFloat(getComputedStyle(o).scrollMarginTop)||0,max=document.documentElement.scrollHeight-innerHeight;o.tabIndex=-1;o.focus({preventScroll:true});ir(Math.max(0,Math.min(max,o.getBoundingClientRect().top+scrollY-m)));}));
