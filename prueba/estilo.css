@@ -68,7 +68,7 @@ h1.nombre a{display:block;width:max-content}h1.nombre span{display:inline-block;
 .cierre{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ac) + var(--nc)*.06);padding:calc(var(--nc)*.06) var(--m) 0;overflow:hidden;font-size:var(--nc);pointer-events:none}
 .pag>.cierre{grid-area:auto}
 .cierre p{font-weight:600;line-height:1;letter-spacing:-.045em;white-space:nowrap;margin:calc(.3635em - .5lh) 0 0 -.038em}
-.cierre svg{display:inline-block;vertical-align:top;height:.3em;width:.274em;margin:calc(.5lh - .3635em) 0 0 .058em}
+.cierre svg{display:inline-block;vertical-align:top;height:.3em;width:.2606em;margin:calc(.5lh - .3635em) 0 0 .0714em}
 .pie .subir,.con-subir .md{display:none}.con-subir .subir{display:block}
 
 /* Los textos se apoyan en las guías: las mayúsculas tocan la línea de arriba y los títulos descansan en la de abajo.
@@ -137,7 +137,7 @@ a.tarj:hover strong{color:var(--acento)}
  .ficha,.texto,.sig,.tit.arriba{grid-column:1/-1!important}
  .texto{font-size:16px;line-height:24px}.home .texto{font-size:clamp(18px,calc(var(--w)*.0615),24px);line-height:1.3333}
  .pag{--nc:calc((var(--w) - 2*var(--m))*.1886);--ac:calc(var(--nc)*1.575)}
- .cierre p{line-height:.95}.cierre span{display:block}.cierre svg{height:.4em;width:.3654em}
+ .cierre p{line-height:.95}.cierre span{display:block}.cierre svg{height:.4em;width:.3474em;margin-left:.062em}
  .pag>.subir,.pie .md{display:none}.pie .subir{display:block;font-size:min(14px,calc(var(--w)*.036))}.pie .de{grid-column:1/-2}
  .meta{margin-top:8px}.pro,.sig{font-size:36px}
  .c7,.c5,.c6{grid-column:1/-1!important}
