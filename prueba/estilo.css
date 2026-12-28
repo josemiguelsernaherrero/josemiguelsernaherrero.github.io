@@ -26,6 +26,14 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 .pag>.menu,.pag>.inter{grid-row:2}.pag>.frase{grid-row:2/span var(--filas,1)}
 
 .nombre{font-size:48px;line-height:1;font-weight:600;letter-spacing:-.03em;margin-left:-.03em;grid-column:1/-2!important}
+/* Home: el nombre baja desde la línea roja al entrar */
+h1.nombre a{display:block;width:max-content}h1.nombre span{display:inline-block;vertical-align:top}
+@media (prefers-reduced-motion:no-preference){
+ .js h1.nombre a{animation:nombre-linea 1.5s linear}
+ .js h1.nombre span{animation:nombre-baja 1s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i)*.1s) both}
+}
+@keyframes nombre-linea{from,to{clip-path:inset(.1em -1em -.3em -1em)}}
+@keyframes nombre-baja{from{transform:translateY(-2.3em)}}
 .sello{grid-column:-2/-1!important;width:max-content}
 .sello svg{display:block;width:32px;height:35px}
 .sello span{display:block;font-size:16px;line-height:1.2;font-weight:500;margin-top:13px}
