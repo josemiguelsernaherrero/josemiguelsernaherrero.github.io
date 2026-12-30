@@ -1,5 +1,5 @@
 /* Vídeos ya subidos a esta carpeta. Al añadir uno nuevo, se escribe aquí su nombre y sustituye solo a la imagen fija. */
-const VIDEOS=['brother-metro','brother-web','brother-movil','brother-instagram','mahenor-home','mahenor-ficha','brother-redes','brother-hover','brother-logo','carselect-web','carselect-logo','carselect-fichas','carselect-panel','carselect-movil','carselect-movil-tres'];
+const VIDEOS=['brother-metro','brother-web','brother-movil','brother-instagram','mahenor-home','mahenor-ficha','mahenor-biemh','brother-redes','brother-hover','brother-logo','carselect-web','carselect-logo','carselect-fichas','carselect-panel','carselect-movil','carselect-movil-tres'];
 
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,raiz=document.documentElement;
 /* Interruptor blanco / negro */
