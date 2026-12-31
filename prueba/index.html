@@ -9,6 +9,13 @@
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtNy41IDkwIDkwIj48cmVjdCB4PSItMTIiIHk9Ii03LjUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0uNTYgNjUuOTZWMEg1Ni43M0M2NS40NCAwIDY1LjQ0IDcuNjMgNjUuNDQgNy42M1YxNS42OFM2NS40NCAyMy4wMiA1Ni43MyAyMy4wMkM1Ni43MyAyMy4wMiA2NS40NCAyMy41OSA2NS40NCAzMi45MVY2NS45NlM2NC43NCA3NSA1Ni43MyA3NUg4LjE0QzIuOTggNzUgLjggNjguNDYuNTYgNjUuOTZaTTUzLjIyIDYyLjk5SDEyLjVWNTAuOTlNNTMuMjIgNTAuOTlWMzUuNDVIMTIuNVY1MC45OUg2NS40NE01My42NCAxMS40NEgxMS45NE01Ni43MyAyMy4wMkguNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFmMWYxZiIgc3Ryb2tlLXdpZHRoPSI0LjQiLz48L3N2Zz4=">
 <link rel="stylesheet" href="estilo.css?v=13">
 <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.tema=localStorage.tema||'blanco'}catch{}</script>
+<style>
+/* Proyectos: todas las cajas iguales, de dos en dos */
+@container(min-width:640px){.pag>.tarj{--r:4;--rt:4}.tarj .fotos{grid-row:span 3}}
+.entera img{object-fit:contain;background:var(--fondo)}
+.cuad{--W:max(135.9cqw,189.1cqh);inset:auto;width:var(--W);max-width:none;height:auto;left:calc(50cqw - .5*var(--W));top:calc(50cqh - .3148*var(--W))}
+.movil{object-fit:contain;background:#dde3e8}
+</style>
 </head>
 <body class="home">
 <main class="pag" id="arriba">
@@ -19,10 +26,10 @@
 <p class="frase" data-filas="1">Diseño marcas, webs y campañas que hablan el mismo idioma.<span style="display:block;font-size:16px;line-height:24px;letter-spacing:0;margin-top:16px">UX/UI, branding y comunicación. Más de 20 años de experiencia.</span></p>
 <button class="inter" type="button" aria-label="Fondo negro"></button>
 <h2 class="tit" id=proyectos>Proyectos</h2>
-<a class="tarj" href="mahenor.html"><div class="fotos"><div class="pz " style="--fondo:#0F2757;container-type:size"><video src="mahenor-home.mp4?v=8" poster="m-home.webp?v=8" aria-label="Home de la web de Mahenor" muted loop playsinline preload="metadata" style="inset:50% auto auto 50%;width:min(100cqw,158.9cqh);height:auto;aspect-ratio:1920/1208;transform:translate(-50%,-50%);clip-path:inset(8.4% 8.3%)"></video><img src="m-caja-cinta.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Mahenor</strong><span>Imagen corporativa y web</span></div></a>
-<a class="tarj c7" href="brother.html"><div class="fotos"><div class="pz "><img src="b-metro.webp?v=8" alt="Cartel de Brother en el metro" loading="lazy"><img src="h-caja.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Brother</strong><span>Branding y UX/UI</span></div></a>
-<a class="tarj c5" href="car-select.html"><div class="fotos"><div class="pz coche"><img src="h-car.webp?v=8" alt="Ficha de coche de Car Select" loading="lazy"><img src="h-car2.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Car Select</strong><span>Branding y UX/UI</span></div></a>
-<article class="tarj bb" id="bboying"><div class="fotos"><div class="pz "><img src="h-bb1.webp?v=8" alt="Ilustración de un bboy en movimiento" loading="lazy"><img src="h-bb3.webp" alt="" class="encima" loading="lazy"></div><div class="pz "><img src="h-bb2.webp?v=8" alt="Ilustración de un bboy sobre una mano" loading="lazy"><img src="h-bb4.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Bboying</strong><span>Ilustración</span></div></article>
+<a class="tarj c6" href="mahenor.html"><div class="fotos"><div class="pz " style="--fondo:#0F2757;container-type:size"><img src="m-cuad-portada.webp?v=8" alt="Portada y contraportada del cuadríptico de Mahenor" class="cuad"><img src="m-movil.webp" alt="" class="encima movil" loading="lazy"></div></div><div class="datos"><strong>Mahenor</strong><span>Actualización de marca y web</span></div></a>
+<a class="tarj c6" href="brother.html"><div class="fotos"><div class="pz "><img src="b-metro.webp?v=8" alt="Cartel de Brother en el metro" loading="lazy"><img src="h-caja.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Brother</strong><span>Branding y UX/UI</span></div></a>
+<a class="tarj c6" href="car-select.html"><div class="fotos"><div class="pz coche"><img src="h-car.webp?v=8" alt="Ficha de coche de Car Select" style="object-fit:contain;background:#f9b91f" loading="lazy"><img src="h-car2.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Car Select</strong><span>Branding y UX/UI</span></div></a>
+<article class="tarj c6" id="bboying"><div class="fotos"><div class="pz entera" style="--fondo:#4c615f"><img src="h-bb1.webp?v=8" alt="Ilustración de un bboy en movimiento" loading="lazy"><img src="h-bb3.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Bboying</strong><span>Ilustración</span></div></article>
 <div aria-hidden="true"></div>
 <h2 class="tit arriba" id="presentacion">Presentación</h2>
 <div class="texto" data-filas="2"><p>Profesional del diseño con más de 20 años de experiencia en proyectos creativos, digitales y publicitarios. He evolucionado desde el diseño interactivo y la dirección de arte hasta el diseño UX/UI, el marketing y la comunicación corporativa, combinando creatividad, tecnología, estrategia y gestión de proyectos.</p><p>Creativo, resolutivo y organizado, transformo ideas en soluciones visuales y acciones de comunicación concretas.</p><ul class="esp"><li>UX/UI</li><li>Branding</li><li>Diseño de producto</li><li>Motion design</li></ul></div>
