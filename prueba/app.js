@@ -24,7 +24,7 @@ document.querySelectorAll('.pz').forEach(p=>{entra.observe(p);mueve.observe(p);}
 
 /* Portada: al pasar el ratón por un proyecto, su vídeo empieza desde el principio. En pantallas táctiles no se descarga */
 if(matchMedia('(hover:hover)').matches&&!quieto)document.querySelectorAll('.tarj img[data-hover]').forEach(i=>{const t=i.closest('.tarj'),v=document.createElement('video');let fin;
- v.muted=v.playsInline=v.loop=true;v.setAttribute('muted','');v.preload='none';v.poster=i.src;v.src=i.dataset.hover+'.mp4?v=9';v.className=i.className;v.setAttribute('aria-hidden','true');i.replaceWith(v);
+ v.muted=v.playsInline=v.loop=true;v.setAttribute('muted','');v.preload='none';v.poster=i.src;v.src=i.dataset.hover+'.mp4?v=10';v.className=i.className;v.style.cssText=i.style.cssText;v.setAttribute('aria-hidden','true');i.replaceWith(v);
  new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();v.preload='auto';}},{rootMargin:'200px'}).observe(t);
  const da=()=>{clearTimeout(fin);if(v.currentTime)v.currentTime=0;v.play().catch(()=>{});},para=()=>{clearTimeout(fin);fin=setTimeout(()=>v.pause(),300);};
  t.addEventListener('pointerenter',da);t.addEventListener('pointerleave',para);t.addEventListener('focus',da);t.addEventListener('blur',para);});
