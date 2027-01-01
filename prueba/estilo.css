@@ -46,6 +46,22 @@ h1.nombre a{display:block;width:max-content}h1.nombre span{display:inline-block;
 .inter::before{content:"";position:absolute;inset:0 auto 0 0;width:20px;background:var(--tinta);transition:transform .25s}
 [data-tema=negro] .inter::before{transform:translateX(20px)}
 .inter::after{content:"";position:absolute;inset:-12px}
+.inter span{position:absolute;left:0;top:28px;font-size:12px;line-height:16px}
+.inter span::after{content:"Claro"}[data-tema=negro] .inter span::after{content:"Oscuro"}
+/* Menú que vuelve al subir: misma retícula que la página */
+.barra{position:sticky;top:0;height:0;z-index:10}
+.barra>div{--w:min(100cqw,1800px);--n:12;--m:round(calc(var(--w)*.05),1px);--g:round(calc(var(--w)*.016667),1px);
+ position:absolute;top:0;left:0;right:0;height:64px;padding:0 max(var(--m),calc(50cqw - var(--w)/2 + var(--m)));display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--g);align-items:center;background:var(--papel);border-bottom:1px solid var(--cuadricula);visibility:hidden;transform:translateY(-100%);transition:transform .35s cubic-bezier(.22,.8,.2,1),visibility 0s .35s}
+.barra.sale>div{visibility:visible;transform:none;transition-delay:0s}
+.barra .yo{position:relative;grid-column:1/6;font-weight:600;letter-spacing:-.01em;width:max-content}.barra .yo::after{content:"";position:absolute;inset:-10px -8px}
+.barra .yo:hover{color:var(--acento)}
+.barra .menu{grid-column:6/-2!important}.barra .menu a{margin:0}.barra .inter span{display:none}
+/* Correo y botón de copiar: 44 px de alto para el dedo */
+.escribe{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px}
+.correo{position:relative}.correo::after,.copiar::after{content:"";position:absolute;inset:50% -4px auto;height:max(100%,44px);transform:translateY(-50%)}
+.copiar{all:unset;cursor:pointer;position:relative;font-size:16px;line-height:24px;letter-spacing:0;min-width:4em}
+.copiar:hover{color:var(--acento)}.copiar:focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+.aviso{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tit{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.01em;color:var(--acento);align-self:end;scroll-margin-top:24px}
 .tit.arriba{align-self:start;grid-column:1/6}
 .pro{font-size:48px;line-height:1;font-weight:600;letter-spacing:-.03em;margin-left:-.03em}
@@ -120,6 +136,7 @@ a.tarj:hover strong{color:var(--acento)}
  .pag>*{grid-row:span var(--rt,var(--r,1))}
  .sello span{font-size:clamp(12px,calc(var(--w)*.0178),16px)}
  .pag>.menu,.pag>.inter{grid-row:2}.pag>[data-filas]{grid-row:span var(--filas,1)}
+ .barra>div{--n:8;--g:round(calc(var(--w)*.03),1px)}.barra .yo{grid-column:1/4}.barra .menu{grid-column:4/-2!important}
  .frase{grid-column:1/-1!important;font-size:28px}
  .menu{grid-column:1/-2!important}
  .ficha,.tit.arriba{grid-column:1/4!important}.texto{grid-column:4/-1!important}.sig{grid-column:4/-2!important}.pie .de{grid-column:4/-2}
@@ -133,6 +150,8 @@ a.tarj:hover strong{color:var(--acento)}
  .pag>*{grid-row:span var(--rm,var(--r,1))}
  .nombre{font-size:min(36px,calc(var(--w)*.0923))}.sello svg{width:24px;height:26px}.sello span{font-size:12px;margin-top:10px}
  .menu{gap:16px;font-size:min(14px,calc(var(--w)*.036))}
+ .barra>div{--n:4;--m:round(calc(var(--w)*.0615),1px);--g:round(calc(var(--w)*.041),1px);height:52px}.barra .yo{display:none}.barra .menu{grid-column:1/-2!important}
+ .escribe{gap:0 16px}.copiar{font-size:min(14px,calc(var(--w)*.036));min-width:3.6em}
  .frase{font-size:24px;line-height:32px}
  .ficha,.texto,.sig,.tit.arriba{grid-column:1/-1!important}
  .texto{font-size:16px;line-height:24px}.home .texto{font-size:clamp(18px,calc(var(--w)*.0615),24px);line-height:1.3333}
