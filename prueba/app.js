@@ -19,8 +19,15 @@ document.querySelectorAll('.pz:not(.reel) img[data-video]').forEach(i=>crear(i,t
 const lista=i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r});
 const entra=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{const p=e.target;entra.unobserve(p);p.style.setProperty('--d',Math.min(k,5)*.1+'s');const i=[...p.querySelectorAll('img')].filter(x=>x.offsetParent);Promise.race([Promise.all(i.map(lista)),new Promise(r=>setTimeout(r,2500))]).then(()=>p.classList.add('ya'));});},{rootMargin:'0px 0px -22% 0px',threshold:0});
 /* Lo animado solo se mueve mientras se ve */
-const mueve=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('ve',e.isIntersecting);e.target.querySelectorAll('video').forEach(v=>{if(e.target.matches('.reel'))return;e.isIntersecting&&!quieto?v.play().catch(()=>{}):v.pause();});}),{threshold:.05});
+const mueve=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('ve',e.isIntersecting);e.target.querySelectorAll('video:not(.encima)').forEach(v=>{if(e.target.matches('.reel'))return;e.isIntersecting&&!quieto?v.play().catch(()=>{}):v.pause();});}),{threshold:.05});
 document.querySelectorAll('.pz').forEach(p=>{entra.observe(p);mueve.observe(p);});
+
+/* Portada: al pasar el ratón por un proyecto, su vídeo empieza desde el principio. En pantallas táctiles no se descarga */
+if(matchMedia('(hover:hover)').matches&&!quieto)document.querySelectorAll('.tarj img[data-hover]').forEach(i=>{const t=i.closest('.tarj'),v=document.createElement('video');let fin;
+ v.muted=v.playsInline=v.loop=true;v.setAttribute('muted','');v.preload='none';v.poster=i.src;v.src=i.dataset.hover+'.mp4?v=9';v.className=i.className;v.setAttribute('aria-hidden','true');i.replaceWith(v);
+ new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();v.preload='auto';}},{rootMargin:'200px'}).observe(t);
+ const da=()=>{clearTimeout(fin);if(v.currentTime)v.currentTime=0;v.play().catch(()=>{});},para=()=>{clearTimeout(fin);fin=setTimeout(()=>v.pause(),300);};
+ t.addEventListener('pointerenter',da);t.addEventListener('pointerleave',para);t.addEventListener('focus',da);t.addEventListener('blur',para);});
 
 /* Cabecera de la home: cuando acaba una escena empieza otra, con corte seco */
 const reel=document.querySelector('.reel');

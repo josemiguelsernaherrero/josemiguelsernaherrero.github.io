@@ -13,7 +13,10 @@
 /* Proyectos: todas las cajas iguales, de dos en dos */
 @container(min-width:640px){.pag>.tarj{--r:4;--rt:4}.tarj .fotos{grid-row:span 3}}
 .entera img{object-fit:contain;background:var(--fondo)}
-.movil{object-fit:contain;background:#dde3e8}
+/* Con el teclado se ve lo mismo que con el ratón */
+a.tarj:focus-visible .ya .encima{opacity:1}
+.encima[src^=b-metro],.encima[src^=brother-metro]{object-position:50% 30%}
+@container(min-width:640px) and (max-width:1023px){[data-hover^=hover],.encima[src^=hover]{object-fit:contain}[src^=hover-m]{background:#0F2757}[src^=hover-c]{background:#fab91f}}
 </style>
 </head>
 <body class="home">
@@ -25,9 +28,9 @@
 <p class="frase" data-filas="1">Diseño marcas, webs y campañas que hablan el mismo idioma.<span style="display:block;font-size:16px;line-height:24px;letter-spacing:0;margin-top:16px">UX/UI, branding y comunicación. Más de 20 años de experiencia.</span></p>
 <button class="inter" type="button" aria-label="Fondo negro"></button>
 <h2 class="tit" id=proyectos>Proyectos</h2>
-<a class="tarj c6" href="mahenor.html"><div class="fotos"><div class="pz " style="--fondo:#0F2757;container-type:size"><img src="m-portada-minimal.webp" alt="Plegadora Durma AD-ES 2040 sobre el azul de Mahenor"><img src="m-movil.webp" alt="" class="encima movil" loading="lazy"></div></div><div class="datos"><strong>Mahenor</strong><span>Actualización de marca y web</span></div></a>
-<a class="tarj c6" href="brother.html"><div class="fotos"><div class="pz "><img src="b-portada-minimal.webp" alt="Zapatilla de Brother" loading="lazy"><img src="b-metro.webp?v=8" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Brother</strong><span>Branding y UX/UI</span></div></a>
-<a class="tarj c6" href="car-select.html"><div class="fotos"><div class="pz coche"><img src="c-portada-minimal.webp" alt="Volkswagen ID. Buzz sobre el amarillo de Car Select" loading="lazy"><img src="h-car2.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Car Select</strong><span>Branding y UX/UI</span></div></a>
+<a class="tarj c6" href="mahenor.html"><div class="fotos"><div class="pz " style="--fondo:#0F2757"><img src="m-portada-minimal.webp" alt="Plegadora Durma AD-ES 2040 sobre el azul de Mahenor"><img src="hover-mahenor.webp" alt="" class="encima" data-hover="hover-mahenor" loading="lazy"></div></div><div class="datos"><strong>Mahenor</strong><span>Actualización de marca y web</span></div></a>
+<a class="tarj c6" href="brother.html"><div class="fotos"><div class="pz "><img src="b-portada-minimal.webp" alt="Zapatilla de Brother" loading="lazy"><img src="b-metro.webp?v=8" alt="" class="encima" data-hover="brother-metro" loading="lazy"></div></div><div class="datos"><strong>Brother</strong><span>Branding y UX/UI</span></div></a>
+<a class="tarj c6" href="car-select.html"><div class="fotos"><div class="pz coche"><img src="c-portada-minimal.webp" alt="Volkswagen ID. Buzz sobre el amarillo de Car Select" loading="lazy"><img src="hover-carselect.webp" alt="" class="encima" data-hover="hover-carselect" loading="lazy"></div></div><div class="datos"><strong>Car Select</strong><span>Branding y UX/UI</span></div></a>
 <article class="tarj c6" id="bboying"><div class="fotos"><div class="pz entera" style="--fondo:#4c615f"><img src="h-bb1.webp?v=8" alt="Ilustración de un bboy en movimiento" loading="lazy"><img src="h-bb3.webp" alt="" class="encima" loading="lazy"></div></div><div class="datos"><strong>Bboying</strong><span>Ilustración</span></div></article>
 <div aria-hidden="true"></div>
 <h2 class="tit arriba" id="presentacion">Presentación</h2>
@@ -39,6 +42,6 @@
 <footer class="pie con-subir"><span class="de">© 2027 José Miguel Serna</span><span class="md">Marketing y diseño</span><a class="subir" href="#arriba">Subir ↑</a></footer>
 <div class="cierre" aria-hidden="true"><p>José Miguel <span>Serna<svg viewBox="-.44 -1 66.88 77" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M.56 65.96V0H56.73C65.44 0 65.44 7.63 65.44 7.63V15.68S65.44 23.02 56.73 23.02C56.73 23.02 65.44 23.59 65.44 32.91V65.96S64.74 75 56.73 75H8.14C2.98 75 .8 68.46.56 65.96ZM53.22 62.99H12.5V50.99M53.22 50.99V35.45H12.5V50.99H65.44M53.64 11.44H11.94M56.73 23.02H.56"/></svg></span></p></div>
 </main>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
